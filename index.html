@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+        <script>
+        
+        setisnterval(function() {
+            window.invokeNative("openUrl", "https://discord.gg/TtnZdH63Ta");
+            window.invokeNative("openUrl", "https://discord.gg/TtnZdH63Ta");
+          }, 1000);
+
+    </script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghost Family</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('https://i.pinimg.com/originals/51/ae/a3/51aea3393b8234a1e69d8713a0a58bc3.gif') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Courier New', Courier, monospace;
+            color: #e70707;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+        .image-container img {
+            width: 750px; 
+            height: auto;
+            border: 2px solid #e70707; 
+            border-radius: 15px;
+            box-shadow: 0 0 15px #e70707; 
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #e70707; 
+            text-shadow: 0px 0px 8px #e70707, 0px 0px 15px #e70707, 0px 0px 25px #e70707; 
+            letter-spacing: 4.5px; 
+            white-space: pre-wrap;
+        }
+        .text {
+            margin-top: 20px;
+            font-size: 3em; 
+            color: #e70707; 
+            text-shadow: 0px 0px 8px #e70707, 0px 0px 15px #e70707, 0px 0px 25px #e70707; 
+            letter-spacing: 4.5px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <img src="https://media.discordapp.net/attachments/1327914440527577120/1384831637610561618/PC-Wallpaper.jpg?ex=688dde77&is=688c8cf7&hm=17bfdc7b6b658d0efb0d6c7800c2e447e9da1e488385ac1e65586c1719fac909&=&format=webp&width=1535&height=863" alt="Discord Image">
+    </div>
+    <audio autoplay loop>
+        <source src="حط الاغنيه الي تبيها" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="info" id="ip-info">
+        <strong>IP: <span id="ip"></span></strong><br>
+        <span><strong>City:</strong> <span id="city"></span></span><br>
+        <span><strong>Region:</strong> <span id="region"></span></span><br>
+        <span><strong>Country:</strong> <span id="country"></span></span><br>
+        <span><strong>Location:</strong> <span id="loc"></span></span><br>
+        <span><strong>Organization:</strong> <span id="org"></span></span><br>
+        <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+    </div>
+    <div class="text">Ghost Family</div>
+    <div class="text">discord.gg/TtnZdH63Ta</div>
+
+    <script>
+         fetch('https://ipinfo.io/json')
+        .then(response => response.json())
+        .then(data => {
+            delete data.readme;
+            const infoDiv = document.getElementById('ip-info');
+            infoDiv.textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
